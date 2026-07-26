@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soap Lake Resort — Website Migration Proposal | Prepared for Sherry Xiao</title>
+<meta name="description" content="A zero-downtime WordPress to Wix migration for soaplakeresort.com. Scope, SEO continuity plan, timeline, and fixed investment.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Karla:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --basin:#0B2A2C;
+  --deep:#10393B;
+  --mineral:#2F7A75;
+  --mineral-lt:#6FB3A9;
+  --salt:#D9B44A;
+  --paper:#F3F6F3;
+  --card:#FFFFFF;
+  --stone:#D6DEDA;
+  --ink:#142524;
+  --muted:#5D726F;
+
+  --display:"Fraunces",Georgia,serif;
+  --body:"Karla",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+
+  --wrap:1080px;
+  --gap:clamp(56px,7vw,104px);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+a{color:var(--mineral);text-decoration-thickness:1px;text-underline-offset:3px}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+
+/* ---------- eyebrow / headings ---------- */
+.eyebrow{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mineral);margin:0 0 14px;
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--mineral);flex:none}
+.dark .eyebrow{color:var(--salt)}
+.dark .eyebrow::before{background:var(--salt)}
+
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.12;margin-bottom:18px}
+h3{font-size:clamp(20px,2.4vw,25px);line-height:1.2;margin-bottom:10px}
+h4{font-size:18px;line-height:1.3;margin-bottom:6px}
+p{margin:0 0 16px}
+.lede{font-size:clamp(18px,2vw,20.5px);line-height:1.6;color:#294240;max-width:64ch}
+
+/* ---------- nav ---------- */
+nav{
+  position:sticky;top:0;z-index:60;background:rgba(11,42,44,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.1);
+}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+.brandmark{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:#fff;opacity:.85;white-space:nowrap;
+}
+.navlinks{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.62);text-decoration:none;white-space:nowrap;padding:4px 0;
+  border-bottom:1px solid transparent;transition:color .2s,border-color .2s;
+}
+.navlinks a:hover,.navlinks a.on{color:#fff;border-bottom-color:var(--salt)}
+
+/* ---------- hero ---------- */
+.hero{background:var(--basin);color:#EAF2F0;padding:clamp(64px,10vw,110px) 0 clamp(56px,8vw,88px);position:relative;overflow:hidden}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -60% 40%;height:70%;
+  background:radial-gradient(ellipse at center,rgba(111,179,169,.16),transparent 65%);
+  pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{
+  font-size:clamp(38px,7vw,74px);line-height:1.02;color:#fff;
+  font-weight:300;max-width:15ch;margin-bottom:26px;
+}
+.hero h1 em{font-style:italic;color:var(--salt);font-weight:400}
+.hero .lede{color:rgba(234,242,240,.82);max-width:58ch}
+.metaline{
+  display:flex;flex-wrap:wrap;gap:0 40px;margin-top:44px;padding-top:22px;
+  border-top:1px solid rgba(255,255,255,.16);
+}
+.metaline div{padding:10px 0}
+.metaline dt{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.5);margin-bottom:4px;
+}
+.metaline dd{margin:0;font-size:16px;color:#fff}
+
+/* ---------- sections ---------- */
+section{padding:var(--gap) 0}
+section.dark{background:var(--deep);color:#E6EFED}
+section.dark h2,section.dark h3,section.dark h4{color:#fff}
+section.dark .lede{color:rgba(230,239,237,.8)}
+section.tint{background:#E9EFEC}
+.divider{height:1px;background:var(--stone);border:0;margin:0}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--stone);border-radius:3px;
+  padding:26px 24px;
+}
+.dark .card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
+.card p:last-child{margin-bottom:0}
+
+/* ---------- lists ---------- */
+ul.ticks{list-style:none;padding:0;margin:0}
+ul.ticks li{position:relative;padding:0 0 11px 26px;margin:0}
+ul.ticks li::before{
+  content:"";position:absolute;left:2px;top:11px;width:9px;height:9px;
+  border-left:1.5px solid var(--mineral);border-bottom:1.5px solid var(--mineral);
+  transform:rotate(-45deg);
+}
+.dark ul.ticks li::before{border-color:var(--salt)}
+ul.plain{list-style:none;padding:0;margin:0}
+ul.plain li{padding:0 0 10px 20px;position:relative}
+ul.plain li::before{content:"";position:absolute;left:2px;top:12px;width:7px;height:1.5px;background:var(--muted)}
+ul.excl li::before{background:#B4736A}
+
+/* ---------- signature: the live line ---------- */
+.switchboard{
+  background:var(--basin);border:1px solid rgba(255,255,255,.14);border-radius:3px;
+  padding:34px 26px 26px;margin-top:36px;
+}
+.switchboard svg{width:100%;height:auto;display:block;overflow:visible}
+.draw{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.9s ease-out .15s}
+.revealed .draw{stroke-dashoffset:0}
+.node{opacity:0;transition:opacity .5s ease-out 1.5s}
+.revealed .node{opacity:1}
+.svglabel{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;fill:rgba(255,255,255,.68)}
+.svglabel.hi{fill:#fff}
+.svglabel.gold{fill:var(--salt)}
+.switchcap{
+  font-family:var(--mono);font-size:12px;line-height:1.7;color:rgba(255,255,255,.6);
+  margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);
+}
+
+/* ---------- table ---------- */
+.tablewrap{overflow-x:auto;border:1px solid var(--stone);border-radius:3px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15.5px}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--stone);vertical-align:top}
+th{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted);font-weight:500;background:#EDF2EF;
+}
+tr:last-child td{border-bottom:0}
+td code,p code,li code{font-family:var(--mono);font-size:13.5px;background:#E4EBE8;padding:1px 5px;border-radius:2px;color:#1E4B48}
+.dark td code{background:rgba(255,255,255,.1);color:#CFE6E2}
+
+/* ---------- timeline ---------- */
+.day{
+  display:grid;grid-template-columns:110px 1fr;gap:24px;
+  padding:24px 0;border-top:1px solid var(--stone);
+}
+.day:last-of-type{border-bottom:1px solid var(--stone)}
+.daynum{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--mineral);padding-top:5px;
+}
+.day h4{margin-bottom:8px}
+.day p{margin-bottom:0;color:#314745}
+
+/* ---------- price ---------- */
+.pricebar{
+  display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 48px;
+  padding:30px 0 26px;border-top:2px solid var(--salt);border-bottom:1px solid rgba(255,255,255,.16);
+}
+.pricebig{font-family:var(--display);font-size:clamp(44px,7vw,68px);line-height:1;color:#fff;font-weight:300}
+.pricenote{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--salt)}
+.milestone{
+  display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:baseline;
+  padding:15px 0;border-bottom:1px solid rgba(255,255,255,.12);
+}
+.milestone .m{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--salt);text-transform:uppercase}
+.milestone .amt{font-family:var(--mono);font-size:15px;color:#fff;white-space:nowrap}
+
+/* ---------- callout ---------- */
+.callout{
+  border-left:2px solid var(--mineral);padding:4px 0 4px 22px;margin:26px 0;
+  color:#2A403E;
+}
+.dark .callout{border-left-color:var(--salt);color:rgba(230,239,237,.85)}
+.callout p:last-child{margin-bottom:0}
+
+/* ---------- access checklist ---------- */
+.access{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 32px}
+.access div{padding:16px 0;border-bottom:1px solid var(--stone)}
+.access h4{font-family:var(--body);font-size:15.5px;font-weight:600;margin-bottom:4px}
+.access p{font-size:14.5px;color:var(--muted);margin:0}
+
+/* ---------- close ---------- */
+.close{background:var(--basin);color:#EAF2F0;text-align:left}
+.sign{font-family:var(--display);font-size:26px;color:#fff;margin-top:28px}
+.signsub{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:6px}
+footer{background:#071D1F;color:rgba(255,255,255,.42);padding:26px 0;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease-out,transform .7s ease-out}
+.rv.revealed{opacity:1;transform:none}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .day{grid-template-columns:1fr;gap:6px}
+  .daynum{padding-top:0}
+  .metaline{gap:0 28px}
+  .milestone{grid-template-columns:1fr auto;gap:4px 14px}
+  .milestone .m{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv,.draw,.node{transition:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
+}
+@media print{
+  nav{display:none}
+  body{background:#fff;font-size:11pt}
+  section{padding:22px 0;break-inside:avoid}
+  .hero,.dark,.close,footer{background:#fff!important;color:#000!important}
+  .hero h1,.dark h2,.dark h3,.dark h4,.close *,.pricebig{color:#000!important}
+  .switchboard{background:#fff;border-color:#999}
+  .svglabel{fill:#333!important}
+  .rv{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brandmark">Soap&nbsp;Lake&nbsp;Resort · Proposal</span>
+    <div class="navlinks">
+      <a href="#approach">Approach</a>
+      <a href="#switchover">Switchover</a>
+      <a href="#seo">SEO</a>
+      <a href="#control">Your control</a>
+      <a href="#scope">Scope</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#investment">Investment</a>
+      <a href="#start">Start</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Revised proposal · Version 2 · Prepared for Sherry Xiao</p>
+    <h1>Your live site never goes <em>dark</em>.</h1>
+    <p class="lede">A complete rebuild of soaplakeresort.com on Wix — planned, built and tested entirely off to one side, while your current site stays online and taking bookings every single day of peak season. Nothing changes on your live domain until you have seen the new site and approved it.</p>
+    <dl class="metaline">
+      <div><dt>Scope</dt><dd>soaplakeresort.com only</dd></div>
+      <div><dt>Build window</dt><dd>6 business days</dd></div>
+      <div><dt>Live-site downtime</dt><dd>None</dd></div>
+      <div><dt>Investment</dt><dd>$1,100 fixed</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section id="approach">
+  <div class="wrap">
+    <p class="eyebrow rv">Where this landed</p>
+    <h2 class="rv">What your last message changed</h2>
+    <p class="lede rv">Three things you told me reshaped this proposal, so I want to reflect them back before quoting anything.</p>
+
+    <div class="grid g3" style="margin-top:36px">
+      <div class="card rv">
+        <h4>Resort first, spa later</h4>
+        <p>Your contractor is mid-build on the Solstice foundation and automations. I will not touch that site or interfere with their deliverable. My scope is the resort site alone, built to connect cleanly to whatever structure Solstice lands on.</p>
+      </div>
+      <div class="card rv">
+        <h4>The spa is seasonal, not fixed</h4>
+        <p>Spa serves resort guests in peak season and opens to the public in shoulder and off-season. That is a rhythm, not a permanent split — so the resort site gets built to shift emphasis by season without a rebuild each time.</p>
+      </div>
+      <div class="card rv">
+        <h4>Booking execution lives on Wix</h4>
+        <p>Rooms hand off to Wyndham; everything else routes to Solstice. That makes the resort site's job precise: attract, qualify, and hand off cleanly. Every page gets designed against that one job.</p>
+      </div>
+    </div>
+
+    <div class="callout rv" style="margin-top:38px">
+      <p><strong>One correction to my earlier note.</strong> I originally suggested a 4–5 day fast-track. Having mapped your full page inventory — 26 pages including six accommodation pages, eight venue and facility pages, and the blog — I would rather quote six days honestly than five days optimistically. Because your live site stays up throughout, the extra day costs you nothing in bookings.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="switchover">
+  <div class="wrap">
+    <p class="eyebrow rv">The part you were right to worry about</p>
+    <h2 class="rv">Zero-downtime switchover</h2>
+    <p class="lede rv">Most migrations go wrong because someone rebuilds the site people are already using. I don't do that. Two tracks run in parallel, and they only meet once — at a switch you control.</p>
+
+    <div class="switchboard rv" id="board">
+      <svg viewBox="0 0 900 260" role="img" aria-label="Diagram: the live site runs unbroken across the whole project while the new build runs on a separate track and joins at a single switchover point.">
+        <!-- live track -->
+        <text x="0" y="52" class="svglabel hi">soaplakeresort.com — LIVE, TAKING BOOKINGS</text>
+        <line class="draw" x1="0" y1="72" x2="900" y2="72" stroke="#6FB3A9" stroke-width="2.5"/>
+        <g class="node">
+          <circle cx="700" cy="72" r="6" fill="#D9B44A"/>
+          <text x="716" y="76" class="svglabel gold">SWITCH</text>
+        </g>
+
+        <!-- build track -->
+        <path class="draw" d="M0 200 L640 200 Q690 200 700 150 L700 82"
+              fill="none" stroke="rgba(255,255,255,.42)" stroke-width="2" stroke-dasharray="7 6"/>
+        <text x="0" y="228" class="svglabel">NEW WIX BUILD — private staging URL, invisible to guests and to Google</text>
+
+        <!-- day markers -->
+        <g class="node">
+          <line x1="0" y1="112" x2="0" y2="182" stroke="rgba(255,255,255,.16)"/>
+          <line x1="230" y1="112" x2="230" y2="182" stroke="rgba(255,255,255,.16)"/>
+          <line x1="460" y1="112" x2="460" y2="182" stroke="rgba(255,255,255,.16)"/>
+          <line x1="640" y1="112" x2="640" y2="182" stroke="rgba(255,255,255,.16)"/>
+          <text x="4" y="150" class="svglabel">DAY 1</text>
+          <text x="234" y="150" class="svglabel">DAY 3</text>
+          <text x="464" y="150" class="svglabel">DAY 5</text>
+          <text x="600" y="150" class="svglabel">YOUR REVIEW</text>
+        </g>
+      </svg>
+      <p class="switchcap">The green line is your revenue. It is never cut, never paused, never redirected mid-build. If the new site isn't right on review day, we simply don't switch — and you have lost nothing but time.</p>
+    </div>
+
+    <div class="grid g2" style="margin-top:38px">
+      <div class="card rv">
+        <h4>How the switch actually happens</h4>
+        <ul class="ticks" style="margin-top:12px">
+          <li>Every 301 redirect is written and loaded <em>before</em> switch day, not after</li>
+          <li>You review the finished site on its staging URL and give written approval</li>
+          <li>Domain is pointed to the new site in a single DNS change, scheduled for your lowest-traffic hour</li>
+          <li>Redirects, forms, Wyndham handoffs and Google Ads destinations are re-tested live within the hour</li>
+          <li>The WordPress site is kept intact and unpublished for 30 days as a rollback, not deleted</li>
+        </ul>
+      </div>
+      <div class="card rv">
+        <h4>What this protects</h4>
+        <p>You are in peak season. A half-finished site on your live domain — even for a few hours — costs real room nights and burns paid ad clicks that land on broken pages.</p>
+        <p>This approach means the worst possible outcome of the project is that you decide not to switch. There is no scenario where guests hit a construction site.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="seo">
+  <div class="wrap">
+    <p class="eyebrow rv">Your first question, answered properly</p>
+    <h2 class="rv">Preserving your search history</h2>
+    <p class="lede rv">Ranking value is not stored in WordPress. It lives in your domain, your backlinks, your content, and your URL paths — and all four survive a migration intact. What causes real, permanent loss is sloppy execution: changed URLs with no redirects, dropped metadata, thinned content. So those are the things this plan attacks directly.</p>
+
+    <div class="tablewrap rv" style="margin-top:34px">
+      <table>
+        <thead>
+          <tr><th>Asset</th><th>What happens to it</th><th>Risk if mishandled</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>URL paths</strong></td>
+            <td>Mapped 1:1 before a single page is built. <code>/accommodations/</code>, <code>/essence-spa/</code>, <code>/venues/</code>, <code>/offers/</code> and every venue page keep their exact paths.</td>
+            <td>The single largest cause of traffic loss in a platform migration.</td>
+          </tr>
+          <tr>
+            <td><strong>Trailing slashes</strong></td>
+            <td>WordPress serves <code>/venues/</code>; Wix serves <code>/venues</code>. Every affected path gets an explicit 301 so neither version 404s or loops.</td>
+            <td>Missed by most migrations. Silently kills a share of your inbound links.</td>
+          </tr>
+          <tr>
+            <td><strong>Titles, meta descriptions, H1s</strong></td>
+            <td>Exported from SiteSEO and transferred verbatim first, then improved only where there is a clear gain.</td>
+            <td>Rewriting these during a migration makes ranking changes impossible to diagnose.</td>
+          </tr>
+          <tr>
+            <td><strong>Legacy &amp; duplicate URLs</strong></td>
+            <td><code>/large-infrared-spa-the-essence-retreat/</code> and <code>/home-new/</code> are consolidated with permanent 301s to their canonical pages.</td>
+            <td>Duplicate pages split your ranking signals between them.</td>
+          </tr>
+          <tr>
+            <td><strong>Structured data</strong></td>
+            <td>Hotel, LocalBusiness and Breadcrumb schema (JSON-LD) rebuilt on Wix and validated in Google's Rich Results Test.</td>
+            <td>Losing schema costs rich results in hotel and local search.</td>
+          </tr>
+          <tr>
+            <td><strong>Images</strong></td>
+            <td>Migrated at original resolution with alt text preserved, then compressed and served through Wix's CDN.</td>
+            <td>Image search traffic and page speed both suffer if this is done lazily.</td>
+          </tr>
+          <tr>
+            <td><strong>Google Search Console</strong></td>
+            <td>New sitemap submitted and the old one retired on switch day; index coverage watched daily for the first week.</td>
+            <td>Google can take weeks longer to recrawl if it is not told the site changed.</td>
+          </tr>
+          <tr>
+            <td><strong>Google Ads final URLs</strong></td>
+            <td>Every final URL and sitelink audited and updated the same day, including the held Solstice Journey campaign destination.</td>
+            <td>Ads pointing at dead URLs get disapproved and waste spend immediately.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout rv">
+      <p><strong>An honest expectation.</strong> Even a clean migration usually shows mild ranking movement for two to four weeks while Google recrawls and re-establishes the pages. That settles. Permanent loss comes from bad redirect mapping, not from the platform — which is exactly why the redirect map is built first and tested before the switch, rather than patched afterwards.</p>
+    </div>
+
+    <p class="rv"><strong>Included after launch:</strong> 30 days of monitoring on rankings, index coverage and 404 logs, with fixes to any redirect or crawl issue found in that window at no extra cost.</p>
+  </div>
+</section>
+
+<section class="tint" id="control">
+  <div class="wrap">
+    <p class="eyebrow rv">Your second question, answered properly</p>
+    <h2 class="rv">You will be able to edit it yourself</h2>
+    <p class="lede rv">You said the business is starting to grow and you need to make changes. That is a requirement I build around, not something to solve afterwards.</p>
+
+    <div class="grid g2" style="margin-top:34px">
+      <div class="card rv">
+        <h4>Content is separated from design</h4>
+        <p>Rooms, suites, cottages, cabins, venues and packages are built as Wix CMS collections rather than hand-placed text. Changing a rate, swapping a photo or updating amenities means editing a field in a list — the layout cannot break, because you are not touching it.</p>
+        <p>Add a new room type or a new venue and its page builds itself from the template.</p>
+      </div>
+      <div class="card rv">
+        <h4>Training you keep</h4>
+        <p>You receive short Loom walkthroughs recorded on your actual site, covering the edits you will genuinely make: updating rates, swapping images, editing a package, adding a seasonal offer, and publishing.</p>
+        <p>Full owner access, in your own Wix account. No agency lock-in, no dependency on me to change a price.</p>
+      </div>
+    </div>
+
+    <div class="callout rv">
+      <p><strong>The same Wix Editor you already know.</strong></p>
+      <p>The resort site is built in the standard Wix Editor — the same interface your Solstice site runs on. Nothing new to learn, one consistent way of working across both properties, and anyone on your team who can edit Solstice can edit the resort site too.</p>
+      <p>That is a deliberate choice, not a limitation. The CMS collections, the seasonal spa toggles and the room and venue templates described above are all built with standard Wix tools, so everything I hand over stays fully editable by you long after the project closes.</p>
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="wrap">
+    <p class="eyebrow rv">Booking flow</p>
+    <h2 class="rv">Built to hand off, cleanly</h2>
+
+    <div class="grid g3" style="margin-top:32px">
+      <div class="card rv">
+        <h4>Rooms → Wyndham</h4>
+        <p>Every accommodation page carries a clear, persistent booking action that passes to your Wyndham system, including a sticky booking bar on mobile. Each room type is linked to its correct Wyndham destination and tested individually before launch.</p>
+      </div>
+      <div class="card rv">
+        <h4>Spa &amp; retreats → Solstice</h4>
+        <p>The resort site teases rather than duplicates: short, high-intent blocks for Solstice BioSpa and retreats that route to the Solstice site. No competing spa content, no keyword cannibalisation between your two domains.</p>
+      </div>
+      <div class="card rv">
+        <h4>Essence Retreat stays home</h4>
+        <p>Essence Retreat is positioned as an Historic Inn guest amenity on the resort site — a reason to book a room, not a spa competing for public search traffic. Naming standardised to "Essence Retreat" throughout.</p>
+      </div>
+    </div>
+
+    <div class="callout rv">
+      <p><strong>Designed for your seasonal swing.</strong> The spa modules on the resort site are built as CMS-driven blocks with a visibility toggle. In peak season they read as a guest amenity. In shoulder and off-season you switch them to public-facing messaging and day-pass promotion without a developer, and without a rebuild. That is the flexibility your seasonal model actually needs.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tint" id="scope">
+  <div class="wrap">
+    <p class="eyebrow rv">Scope</p>
+    <h2 class="rv">Exactly what is covered</h2>
+    <p class="lede rv">A fixed price is only fair to both of us if the boundary is written down. This is the boundary.</p>
+
+    <div class="grid g2" style="margin-top:34px">
+      <div class="card rv">
+        <h4>Pages included — up to 28</h4>
+        <ul class="plain" style="margin-top:12px">
+          <li>Homepage</li>
+          <li>Accommodations index plus rooms, suites, signature, cabins, cottages, group events — 7 pages</li>
+          <li>Venues index plus Sky Pavilion, Solstice Lounge, Notaras Hall, Sunstone Forum, Lakeside Social, Stillpoint Suite, Smokiam Café — 8 pages</li>
+          <li>Offers, About, Gallery, Contact — 4 pages</li>
+          <li>Solstice BioSpa teaser page and Essence Retreat page — 2 pages</li>
+          <li>New page: Historic Inn buyout enquiry — 1 page</li>
+          <li>Blog index plus migration of up to 15 existing posts with URLs preserved</li>
+        </ul>
+      </div>
+      <div class="card rv">
+        <h4>Work included</h4>
+        <ul class="ticks" style="margin-top:12px">
+          <li>Full WordPress asset and content extraction</li>
+          <li>Wix CMS architecture for rooms, venues and packages</li>
+          <li>Responsive design across desktop, tablet and mobile</li>
+          <li>Wyndham booking integration and per-room-type testing</li>
+          <li>Complete SEO migration: URL map, 301s, metadata, schema, sitemap</li>
+          <li>Google Search Console and Analytics reconnection</li>
+          <li>Google Ads final URL and sitelink audit</li>
+          <li>Cross-site linking to Solstice</li>
+          <li>Contact and enquiry forms, tested end to end</li>
+          <li>Accessibility and cross-device QA before switchover</li>
+          <li>Loom training library</li>
+          <li>30 days post-launch monitoring and fixes</li>
+          <li>Two rounds of revisions during the build window</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card rv" style="margin-top:20px">
+      <h4>Not included — quoted separately if you want them</h4>
+      <ul class="plain excl" style="margin-top:12px">
+        <li>Any work on solsticebiospa.com — that remains your current contractor's deliverable</li>
+        <li>New photography, videography or brand identity design</li>
+        <li>Original long-form copywriting beyond migrating and tightening your existing content</li>
+        <li>Replacing or rebuilding the Wyndham booking engine itself</li>
+        <li>Google Ads campaign management, budget or bidding changes</li>
+        <li>Blog posts beyond 15 — if your archive is larger we will count it together before starting and I will adjust the quote transparently</li>
+        <li>Ongoing maintenance after the 30-day monitoring window</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="wrap">
+    <p class="eyebrow rv">Timeline</p>
+    <h2 class="rv">Six business days, none of them risky</h2>
+    <p class="lede rv">Your live site is earning throughout every one of these days.</p>
+
+    <div style="margin-top:34px">
+      <div class="day rv">
+        <div class="daynum">Day 1</div>
+        <div>
+          <h4>Extraction and architecture</h4>
+          <p>Full crawl and inventory of the WordPress site. Every URL, title, meta description and H1 exported. Redirect map drafted. Wix workspace and CMS collections set up for rooms, venues and packages. Nothing on your live site is touched.</p>
+        </div>
+      </div>
+      <div class="day rv">
+        <div class="daynum">Day 2–3</div>
+        <div>
+          <h4>Build</h4>
+          <p>Homepage, accommodations, venues and offers built on the staging URL. Content migrated into CMS collections. Responsive behaviour set for desktop, tablet and mobile. Brand look carried across and tightened — this is a rebuild, so the design is reconstructed rather than copied pixel for pixel.</p>
+        </div>
+      </div>
+      <div class="day rv">
+        <div class="daynum">Day 4</div>
+        <div>
+          <h4>Booking, spa positioning and the new buyout page</h4>
+          <p>Wyndham handoffs wired and tested per room type. Solstice teaser blocks and Essence Retreat page built. Historic Inn buyout enquiry page created. Forms connected and test submissions verified.</p>
+        </div>
+      </div>
+      <div class="day rv">
+        <div class="daynum">Day 5</div>
+        <div>
+          <h4>SEO migration and QA</h4>
+          <p>Redirect map loaded in full. Metadata and schema applied and validated. Speed and mobile pass. Cross-device and accessibility QA. The complete staging site is sent to you for review — this is your decision point.</p>
+        </div>
+      </div>
+      <div class="day rv">
+        <div class="daynum">Day 6</div>
+        <div>
+          <h4>Your approval, then switchover</h4>
+          <p>Your revisions applied. On your written go-ahead, the domain is pointed at the new site at your chosen low-traffic hour. Redirects, forms, booking handoffs, Search Console and Google Ads destinations re-verified live. WordPress kept intact as a 30-day rollback. Loom training library delivered.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="rv" style="margin-top:24px;color:var(--muted);font-size:15.5px">Days run from the morning after access is provided. The only thing that moves this timeline is waiting on access or on review feedback — both of which I will flag the moment they become blocking.</p>
+  </div>
+</section>
+
+<section class="dark" id="investment">
+  <div class="wrap">
+    <p class="eyebrow rv">Investment</p>
+    <h2 class="rv">One fixed price, three milestones</h2>
+
+    <div class="pricebar rv">
+      <div>
+        <div class="pricebig">$1,100</div>
+        <div class="pricenote">Fixed · Upwork milestones · No hourly billing</div>
+      </div>
+      <div style="max-width:34ch">
+        <p style="margin:0;color:rgba(230,239,237,.78);font-size:15.5px">Covers everything in the scope section, including the 30-day post-launch monitoring window and the training library. If the work runs long, that is my problem, not your invoice.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:30px">
+      <div class="milestone rv"><span class="m">Milestone 1</span><span style="color:rgba(230,239,237,.85)">Extraction, redirect map, CMS architecture</span><span class="amt">$400</span></div>
+      <div class="milestone rv"><span class="m">Milestone 2</span><span style="color:rgba(230,239,237,.85)">Full build, booking integration, staging site delivered for your review</span><span class="amt">$400</span></div>
+      <div class="milestone rv"><span class="m">Milestone 3</span><span style="color:rgba(230,239,237,.85)">SEO migration, switchover, training library, 30-day monitoring</span><span class="amt">$300</span></div>
+    </div>
+
+    <div class="callout rv" style="margin-top:32px">
+      <p><strong>Why this differs from my first note.</strong> My earlier message quoted $850 on a 4–5 day fast-track. Once I mapped the real page count and added the things that were missing — the parallel staging build, Google Ads URL updates, Search Console handling and 30 days of post-launch monitoring — that number no longer covered the work. I would rather quote what the job actually takes than discover it halfway through and start negotiating. The scope above is what $1,100 buys, in writing.</p>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <p class="eyebrow rv">To begin</p>
+    <h2 class="rv">What I need from you</h2>
+    <p class="lede rv">Asking for all of it once, so I am not coming back to you piece by piece mid-build. Please create accounts for me rather than sharing your own passwords — it is safer for you and you can revoke access in one click at any time.</p>
+
+    <div class="access rv" style="margin-top:32px">
+      <div>
+        <h4>WordPress administrator user</h4>
+        <p>A new Administrator account at soaplakeresort.com/wp-admin — not your own login.</p>
+      </div>
+      <div>
+        <h4>Wix account access</h4>
+        <p>Add me as a contributor, or I can build in my agency workspace and transfer full ownership to you at handover.</p>
+      </div>
+      <div>
+        <h4>Domain / DNS access</h4>
+        <p>Wherever soaplakeresort.com is registered. Needed only on switchover day.</p>
+      </div>
+      <div>
+        <h4>Google Search Console</h4>
+        <p>Owner or full access to the soaplakeresort.com property.</p>
+      </div>
+      <div>
+        <h4>Google Analytics</h4>
+        <p>Editor access, so tracking is reconnected the moment we switch.</p>
+      </div>
+      <div>
+        <h4>Google Ads</h4>
+        <p>Standard access to audit and update final URLs and sitelinks.</p>
+      </div>
+      <div>
+        <h4>Wyndham booking destinations</h4>
+        <p>The correct booking link or property code for each room type.</p>
+      </div>
+      <div>
+        <h4>Brand assets</h4>
+        <p>Logo files and original photography if you have them — otherwise I will extract from the existing site.</p>
+      </div>
+      <div>
+        <h4>Switchover timing</h4>
+        <p>Your preferred low-traffic hour and day for pointing the domain across.</p>
+      </div>
+      <div>
+        <h4>Your blog post count</h4>
+        <p>A quick number, so we confirm the 15-post allowance is right before we start rather than after.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <p class="eyebrow rv">Next</p>
+    <h2 class="rv" style="max-width:20ch">Approve milestone one and I start the same day.</h2>
+    <p class="lede rv" style="max-width:60ch">If anything above should be scoped differently — a smaller first phase, a different sequence, a narrower starting point — say so and I will restructure it. And if a short call is easier than typing, send me a time that suits you and I will work around your schedule.</p>
+    <div class="sign rv">Muhammad</div>
+    <div class="signsub rv">Wix Certified Legend Partner · WordPress · SEO</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Soap Lake Resort · Website Migration Proposal · Version 2 · Prepared for Sherry Xiao, JDA Epicurean Co LLC</div>
+</footer>
+
+<script>
+(function(){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('revealed'); io.unobserve(e.target); }
+    });
+  },{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  var board = document.getElementById('board');
+  if(board){
+    var bio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('revealed'); bio.unobserve(e.target); }
+      });
+    },{threshold:.3});
+    bio.observe(board);
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.navlinks a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var sio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var i = secs.indexOf(e.target);
+        links.forEach(function(l,n){ l.classList.toggle('on', n===i); });
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){ if(s) sio.observe(s); });
+})();
+</script>
+
+</body>
+</html>
